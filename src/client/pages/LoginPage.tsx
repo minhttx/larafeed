@@ -1,0 +1,165 @@
+import { Alert, Button, Stack, Text } from '@mantine/core';
+import { IconFingerprint, IconInfoCircle } from '@tabler/icons-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { type ReactElement, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+
+import { AuthClientError, type AuthenticatedSession } from '../api/auth';
+import { PasskeyCeremonyError, supportsPasskeys } from '../auth/ceremony';
+import { signInWithPasskey } from '../auth/passkeyFlows';
+import { authorizationReturnTarget } from '../auth/returnTo';
+import { AuthCard } from '../components/AuthCard';
+import { DevLoginForm } from '../components/DevLoginForm';
+import {
+    Turnstile,
+    TurnstileError,
+    type TurnstileHandle,
+} from '../components/Turnstile';
+import { useDocumentTitle } from '../documentTitle';
+import { authConfigQueryOptions, authKeys } from '../queries/auth';
+
+function safeReturnTo(search: string): string {
+    const returnTo = new URLSearchParams(search).get('returnTo');
+    if (
+        returnTo === null ||
+        !returnTo.startsWith('/') ||
+        returnTo.startsWith('//')
+    ) {
+        return '/';
+    }
+
+    return returnTo;
+}
+
+function errorPresentation(error: Error): {
+    readonly title: string;
+    readonly message: string;
+} {
+    if (error instanceof PasskeyCeremonyError) {
+        return {
+            title:
+                error.kind === 'canceled'
+                    ? 'Passkey request canceled'
+                    : 'Passkey unavailable',
+            message: error.message,
+        };
+    }
+
+    if (error instanceof TurnstileError || error instanceof AuthClientError) {
+        return { title: 'Sign-in failed', message: error.message };
+    }
+
+    return {
+        title: 'Sign-in failed',
+        message: 'Larafeed could not sign you in. Try again.',
+    };
+}
+
+export function LoginPage(): ReactElement {
+    useDocumentTitle('Log in');
+    const configQuery = useQuery(authConfigQueryOptions);
+    const queryClient = useQueryClient();
+    const navigate = useNavigate();
+    const location = useLocation();
+    const turnstileRef = useRef<TurnstileHandle>(null);
+    const passkeysSupported = supportsPasskeys();
+
+    const completeSignIn = (session: AuthenticatedSession) => {
+        queryClient.setQueryData(authKeys.session(), session);
+        const authorization = authorizationReturnTarget(location.search);
+        if (authorization !== null) {
+            window.location.assign(authorization);
+            return;
+        }
+        void navigate(safeReturnTo(location.search), { replace: true });
+    };
+
+    const loginMutation = useMutation({
+        mutationKey: [...authKeys.all, 'login'],
+        retry: false,
+        mutationFn: async () => {
+            const siteKey = configQuery.data?.turnstileSiteKey;
+            if (siteKey === undefined) {
+                throw new AuthClientError(
+                    'decode',
+                    'Authentication configuration is unavailable.',
+                );
+            }
+
+            return signInWithPasskey(turnstileRef.current, siteKey);
+        },
+        onSuccess: completeSignIn,
+    });
+
+    const presentedError = loginMutation.error
+        ? errorPresentation(loginMutation.error)
+        : undefined;
+
+    return (
+        <AuthCard
+            title="Sign in to Larafeed"
+            description="A private feed reader, open to invited people only."
+        >
+            {!passkeysSupported && (
+                <Alert
+                    color="red"
+                    icon={<IconInfoCircle aria-hidden="true" size={18} />}
+                    title="Passkeys are not supported"
+                    role="alert"
+                >
+                    Open Larafeed in a current browser on a device that supports
+                    WebAuthn.
+                </Alert>
+            )}
+
+            {configQuery.isError && (
+                <Alert color="red" title="Sign-in is unavailable" role="alert">
+                    <Stack align="flex-start" gap="sm">
+                        <Text size="sm">{configQuery.error.message}</Text>
+                        <Button
+                            onClick={() => void configQuery.refetch()}
+                            size="xs"
+                            variant="default"
+                        >
+                            Retry
+                        </Button>
+                    </Stack>
+                </Alert>
+            )}
+
+            {presentedError !== undefined && (
+                <Alert color="red" title={presentedError.title} role="alert">
+                    {presentedError.message}
+                </Alert>
+            )}
+
+            {configQuery.data?.turnstileSiteKey !== null &&
+                configQuery.data?.turnstileSiteKey !== undefined && (
+                    <Turnstile
+                        ref={turnstileRef}
+                        siteKey={configQuery.data.turnstileSiteKey}
+                    />
+                )}
+
+            <Button
+                type="button"
+                size="md"
+                variant="filled"
+                fullWidth
+                leftSection={<IconFingerprint aria-hidden="true" size={20} />}
+                loading={loginMutation.isPending || configQuery.isPending}
+                disabled={!passkeysSupported || configQuery.data === undefined}
+                onClick={() => loginMutation.mutate()}
+            >
+                Continue with a passkey
+            </Button>
+
+            {configQuery.data?.devLoginEnabled === true && (
+                <DevLoginForm
+                    usernames={configQuery.data.devLoginUsernames ?? []}
+                    onSignedIn={completeSignIn}
+                />
+            )}
+        </AuthCard>
+    );
+}

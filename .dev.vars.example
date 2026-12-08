@@ -1,0 +1,3 @@
+# Deploy-to-Cloudflare and production secret template.
+# Generate with: openssl rand -hex 32
+AUTH_OPERATOR_SECRET="replace-with-a-random-operator-secret"

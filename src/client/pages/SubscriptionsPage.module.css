@@ -1,0 +1,567 @@
+/* Subscription pages sit on the page, not in boxes: sections are rules,
+   tables are rows and hairlines (DESIGN.md). */
+
+.audit,
+.tableFrame {
+    min-width: 0;
+    container-type: inline-size;
+}
+
+.stateRegion {
+    padding-block: var(--ds-space-4);
+}
+
+.inlineAlert {
+    margin-bottom: var(--ds-space-3);
+}
+
+/* Separate borders, drawn on cells, so the header rule stays with a
+   sticky header. */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+    border-bottom: 1px solid var(--ds-line-strong);
+    color: var(--ds-muted);
+    background: var(--ds-paper);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table td {
+    border-bottom: 1px solid var(--ds-line);
+}
+
+.table th:first-child,
+.table td:first-child {
+    padding-inline-start: 0;
+}
+
+.table th:last-child,
+.table td:last-child {
+    padding-inline-end: 0;
+}
+
+.auditTable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* Categories: a short two-column list, name on the left, counts on the
+   right. */
+.categoryList {
+    max-width: 44rem;
+    padding: 0;
+    margin: 0;
+    column-gap: var(--ds-space-6);
+    columns: 2 16rem;
+    list-style: none;
+}
+
+.categoryItem {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: var(--ds-space-2);
+    border-bottom: 1px solid var(--ds-line);
+    break-inside: avoid;
+    font-size: var(--mantine-font-size-sm);
+    gap: var(--ds-space-3);
+}
+
+.categoryName {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ds-ink);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.categoryCounts {
+    flex: 0 0 auto;
+    color: var(--ds-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.categoryCounts > * + *::before {
+    margin-inline: 6px;
+    color: var(--ds-subtle);
+    content: "·";
+}
+
+.categoryFailing {
+    color: var(--ds-rust);
+}
+
+/* One toolbar row: search, filters, sort, and the count at the end. */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-bottom: var(--ds-space-4);
+    gap: var(--ds-space-2);
+}
+
+.search {
+    min-width: 11rem;
+    max-width: 22rem;
+    flex: 1 1 13rem;
+}
+
+.filtersToggle {
+    display: none;
+}
+
+.filterControls {
+    display: contents;
+}
+
+.categorySelect {
+    width: 11rem;
+}
+
+.statusSelect {
+    width: 10rem;
+}
+
+.sortGroup {
+    display: flex;
+    gap: 6px;
+}
+
+.sortSelect {
+    width: 11.5rem;
+}
+
+.sortPrefix {
+    color: var(--ds-muted);
+    font-size: var(--mantine-font-size-xs);
+}
+
+.count {
+    display: flex;
+    align-items: center;
+    margin-inline-start: auto;
+    color: var(--ds-muted);
+    font-size: var(--mantine-font-size-xs);
+    gap: var(--ds-space-3);
+    white-space: nowrap;
+}
+
+.updating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Feed table: one 45px line per feed. Fixed layout keeps long names and
+   errors from pushing the other columns around; they truncate instead. */
+
+.auditTable {
+    table-layout: fixed;
+}
+
+.auditTable thead th {
+    height: 2.25rem;
+    padding-block: 0;
+}
+
+.categoryCell {
+    width: 10rem;
+}
+
+.entriesCell {
+    width: 5.5rem;
+    text-align: end;
+}
+
+.statusCell {
+    width: 27%;
+}
+
+.timeCell {
+    width: 9.5rem;
+}
+
+.sortButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: inherit;
+    font: inherit;
+}
+
+.sortButton:hover {
+    color: var(--ds-ink);
+}
+
+.entriesCell .sortButton {
+    flex-direction: row-reverse;
+}
+
+.row {
+    cursor: pointer;
+}
+
+.row > td {
+    overflow: hidden;
+    padding-block: 12px;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table tbody .row[data-selected] {
+    background: var(--ds-sage-surface);
+}
+
+/* The name button is the row's keyboard stop; the ring goes around the
+   whole row it opens. */
+.row:has(.rowButton:focus-visible) {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: -2px;
+}
+
+@supports selector(:has(*)) {
+    .rowButton:focus-visible {
+        outline: none;
+    }
+}
+
+.feed {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+}
+
+.feedText {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.rowButton {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    color: var(--ds-ink);
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.phoneMeta {
+    display: none;
+}
+
+.categoryCell,
+.entriesCell,
+.timeCell {
+    color: var(--ds-muted);
+}
+
+.status {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--ds-space-2);
+}
+
+.statusLabel {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-muted);
+    white-space: nowrap;
+}
+
+.statusLabel::before {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--ds-line-strong);
+    content: '';
+}
+
+.statusLabel[data-status='healthy']::before {
+    background: var(--ds-sage);
+}
+
+.statusLabel[data-status='failing'] {
+    color: var(--ds-rust);
+    font-weight: 600;
+}
+
+.statusLabel[data-status='failing']::before {
+    background: var(--ds-rust);
+}
+
+.statusLabel[data-status='gone'] {
+    color: var(--ds-ink);
+    font-weight: 600;
+}
+
+.statusLabel[data-status='never']::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--ds-line-strong);
+}
+
+.issue {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ds-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-2);
+}
+
+.chevron {
+    flex: 0 0 auto;
+    color: var(--ds-subtle);
+}
+
+.row:hover .chevron {
+    color: var(--ds-ink);
+}
+
+.emptyRow td {
+    padding-block: var(--ds-space-5);
+}
+
+.drawerStatus {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--mantine-font-size-sm);
+    gap: var(--ds-space-2);
+}
+
+.drawerStatusMeta {
+    color: var(--ds-muted);
+}
+
+.latestError {
+    display: grid;
+    gap: 2px;
+}
+
+.drawerTitle {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+}
+
+.facts {
+    display: grid;
+    margin: 0;
+    font-size: var(--mantine-font-size-sm);
+    gap: 6px var(--ds-space-3);
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+}
+
+.facts dt {
+    color: var(--ds-muted);
+}
+
+.facts dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Links in ink: the accent is kept for unread state. */
+.facts a {
+    color: var(--ds-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--ds-line-strong);
+    text-underline-offset: 2px;
+}
+
+.facts a:hover {
+    text-decoration-color: currentcolor;
+}
+
+.refreshTable td {
+    vertical-align: top;
+}
+
+.refreshTime,
+.refreshResult {
+    white-space: nowrap;
+}
+
+.refreshResult {
+    color: var(--ds-muted);
+}
+
+.refreshResult[data-failed] {
+    color: var(--ds-rust);
+}
+
+.refreshError {
+    color: var(--ds-muted);
+    overflow-wrap: anywhere;
+}
+
+/* Narrower tables drop the columns a feed's status does not need. */
+@container (max-width: 60rem) {
+    .entriesCell {
+        display: none;
+    }
+}
+
+@container (max-width: 50rem) {
+    .categoryCell {
+        display: none;
+    }
+}
+
+@container (max-width: 40rem) {
+    .search {
+        min-width: 0;
+        max-width: none;
+        flex: 1 1 0;
+    }
+
+    .filtersToggle {
+        display: inline-flex;
+    }
+
+    .filterControls {
+        display: none;
+    }
+
+    .filterControls[data-open] {
+        display: grid;
+        width: 100%;
+        gap: var(--ds-space-2);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .categorySelect,
+    .statusSelect,
+    .sortSelect {
+        width: auto;
+    }
+
+    .sortGroup,
+    .resetButton {
+        grid-column: 1 / -1;
+    }
+
+    .sortSelect {
+        flex: 1 1 auto;
+    }
+
+    .count {
+        width: 100%;
+        margin-inline-start: 0;
+    }
+}
+
+/* Phone: each feed is two lines. Name and status on the first; category,
+   entries and last success, or the error, on the second. */
+@container (max-width: 40rem) {
+    .auditTable,
+    .auditTable tbody {
+        display: block;
+    }
+
+    .auditTable thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .row {
+        display: grid;
+        align-items: start;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--ds-line);
+        column-gap: var(--ds-space-3);
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .row > td {
+        display: none;
+        width: auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .row > .feedCell,
+    .row > .statusCell {
+        display: block;
+    }
+
+    .auditTable td:first-child {
+        padding-inline-start: 0;
+    }
+
+    .feed {
+        align-items: flex-start;
+    }
+
+    .phoneMeta {
+        display: block;
+        overflow: hidden;
+        margin-top: 2px;
+        color: var(--ds-muted);
+        font-size: var(--mantine-font-size-xs);
+        line-height: 1.4;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .phoneIssue[data-status="failing"] {
+        color: var(--ds-rust);
+    }
+
+    .issue {
+        display: none;
+    }
+
+    .statusLabel {
+        font-size: var(--mantine-font-size-xs);
+        line-height: 1.6;
+    }
+
+    /* Healthy is the common case; a green dot is enough to say it. */
+    .statusLabel[data-status='healthy'] .statusText {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .emptyRow,
+    .emptyRow td {
+        display: block;
+    }
+}

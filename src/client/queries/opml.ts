@@ -1,0 +1,71 @@
+import {
+    mutationOptions,
+    type QueryClient,
+    queryOptions,
+} from '@tanstack/react-query';
+import { Effect } from 'effect';
+
+import { requireCsrfToken } from '../api/auth';
+import {
+    createOpmlImport,
+    listOpmlImports,
+    OpmlClientError,
+    type OpmlImport,
+    type OpmlImportList,
+} from '../api/opml';
+import { protectedQueryKeys } from './auth';
+
+export const OPML_IMPORT_POLL_INTERVAL_MS = 5_000;
+
+export const opmlKeys = {
+    all: [...protectedQueryKeys.all, 'opml'] as const,
+    imports: () => [...opmlKeys.all, 'imports'] as const,
+    lists: () => [...opmlKeys.imports(), 'list'] as const,
+    list: () => [...opmlKeys.lists(), 'recent'] as const,
+    create: () => [...opmlKeys.imports(), 'create'] as const,
+};
+
+export function isActiveOpmlImport(opmlImport: OpmlImport): boolean {
+    return opmlImport.state === 'pending' || opmlImport.state === 'processing';
+}
+
+export function hasActiveOpmlImports(
+    response: OpmlImportList | undefined,
+): boolean {
+    return response?.imports.some(isActiveOpmlImport) ?? false;
+}
+
+export const opmlImportListQueryOptions = queryOptions({
+    queryKey: opmlKeys.list(),
+    queryFn: ({ signal }) => Effect.runPromise(listOpmlImports(), { signal }),
+    staleTime: 10_000,
+    retry: false,
+    refetchInterval: (query) =>
+        hasActiveOpmlImports(query.state.data)
+            ? OPML_IMPORT_POLL_INTERVAL_MS
+            : false,
+});
+
+export interface CreateOpmlImportVariables {
+    readonly opml: string;
+    readonly filename?: string;
+}
+
+export function createOpmlImportMutationOptions(queryClient: QueryClient) {
+    return mutationOptions({
+        mutationKey: opmlKeys.create(),
+        retry: false,
+        mutationFn: (input: CreateOpmlImportVariables) =>
+            Effect.runPromise(
+                createOpmlImport({
+                    ...input,
+                    csrfToken: requireCsrfToken(OpmlClientError),
+                }),
+            ),
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: opmlKeys.lists(),
+            });
+        },
+    });
+}

@@ -1,0 +1,822 @@
+.shell {
+    --reader-border: var(--ds-work-line);
+    --reader-muted-surface: var(--ds-paper-muted);
+}
+
+.main {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: transparent;
+}
+
+.readerGrid {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--ds-paper);
+}
+
+.readerGrid :global(button[aria-label='Resize']) {
+    width: 9px;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(
+        to right,
+        transparent calc(50% - 0.5px),
+        var(--ds-work-line) calc(50% - 0.5px),
+        var(--ds-work-line) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+    );
+    box-shadow: none;
+}
+
+.readerGrid :global(button[aria-label='Resize']):hover {
+    background: linear-gradient(
+        to right,
+        transparent calc(50% - 1px),
+        var(--ds-line-strong) calc(50% - 1px),
+        var(--ds-line-strong) calc(50% + 1px),
+        transparent calc(50% + 1px)
+    );
+}
+
+.readerGrid :global(button[aria-label='Resize']):focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: -2px;
+}
+
+.listPaneContainer,
+.detailPaneContainer {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--ds-paper);
+}
+
+.listPaneContainer {
+    min-width: 20rem;
+}
+
+.detailPaneContainer {
+    min-width: 0;
+}
+
+.detailPane {
+    --detail-overlay-space: 64px;
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+    container-name: detail-pane;
+    container-type: inline-size;
+}
+
+.detailToolbar {
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    right: 0;
+    left: 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--ds-line);
+    background: var(--ds-paper) !important;
+}
+
+/* 55px content + the 1px border on .detailToolbar totals 56px, matching
+   .listHeader, whose border-box min-height already includes its border. */
+.detailHeader {
+    display: grid;
+    min-height: 55px;
+    grid-template-columns: minmax(6rem, 1fr) auto;
+    gap: var(--ds-space-3);
+    align-items: center;
+    padding: 7px var(--ds-space-3);
+}
+
+.sourceIdentity {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sourceFavicon {
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+
+.sourceName,
+.toolbarControls,
+.accessActions,
+.entryActions {
+    min-width: 0;
+}
+
+.accessActions :global(.mantine-ActionIcon-root),
+.entryActions :global(.mantine-ActionIcon-root) {
+    flex: 0 0 auto;
+    border-color: transparent;
+    color: var(--ds-muted);
+    background: transparent;
+}
+
+.accessActions :global(.mantine-ActionIcon-root):hover,
+.entryActions :global(.mantine-ActionIcon-root):hover {
+    color: var(--ds-ink);
+    background: var(--ds-paper-strong);
+}
+
+.toolbarDivider {
+    width: 1px;
+    height: 18px;
+    flex: 0 0 auto;
+    margin-inline: var(--ds-space-2);
+    background: var(--ds-line);
+}
+
+/* A pressed toggle reads as selected: ink on the gray fill. */
+.detailToolbar .fullToggle[data-full-article],
+.detailToolbar .fullToggle[data-full-article]:hover {
+    color: var(--ds-sage);
+    background: var(--ds-sage-surface);
+}
+
+.sidebarScroll,
+.detailScroll,
+.entryListScroll {
+    min-height: 0;
+    flex: 1;
+}
+
+.detailScroll {
+    --reader-overlay-space: var(--detail-overlay-space);
+    --scrollarea-scrollbar-size: 8px;
+}
+
+.entryListScroll {
+    --reader-overlay-space: 57px;
+    --scrollarea-scrollbar-size: 8px;
+}
+
+.entryListViewport {
+    will-change: scroll-position;
+}
+
+.readerScrollbar[data-orientation='vertical'] {
+    top: var(--reader-overlay-space);
+    bottom: 3px;
+    inset-inline-end: 3px;
+    width: 8px;
+    padding: 2px;
+    border-radius: var(--ds-radius-xl);
+    background: transparent !important;
+}
+
+.readerScrollbarThumb {
+    min-height: 32px;
+    border: 0;
+    background: var(--ds-line-strong) !important;
+    box-shadow: none;
+}
+
+.paneState {
+    min-height: 18rem;
+    padding: var(--mantine-spacing-xl);
+}
+
+.emptyDetail {
+    min-height: 100%;
+    padding: var(--ds-space-6);
+    color: var(--ds-subtle);
+    background: var(--ds-paper);
+}
+
+.emptyDetail svg {
+    display: none;
+}
+
+.entryList {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--ds-paper);
+}
+
+.listHeader {
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-2)
+        var(--ds-space-4);
+    overflow: hidden;
+    border-bottom: 1px solid var(--ds-line);
+    background: var(--ds-paper);
+}
+
+.listHeaderCopy {
+    min-width: 0;
+}
+
+.newEntriesChip {
+    animation: new-entries-in var(--ds-motion-standard)
+        var(--ds-motion-easing);
+}
+
+@keyframes new-entries-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+/* The list header overlays the top 57px of the viewport. The virtualizer
+   reserves that space via paddingStart, so only the non-list states
+   (skeleton, error, empty) need the offset here. */
+.entryScrollContent {
+    min-height: 100%;
+}
+
+.entryScrollState {
+    padding-top: 57px;
+}
+
+.entriesList {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.entryItem + .entryItem {
+    border-top: 1px solid var(--ds-line);
+}
+
+.entry {
+    position: relative;
+    display: grid;
+    min-height: 64px;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;
+    padding: 10px var(--ds-space-4) 11px 10px;
+    scroll-margin-block-start: 57px;
+    color: var(--ds-ink);
+    text-decoration: none;
+    /* The background changes at once: a fade makes the hover highlight trail
+       the pointer when it moves down the list. */
+    transition: color var(--ds-motion-fast) var(--ds-motion-easing);
+}
+
+.entryList[data-density='compact'] .entry {
+    min-height: 44px;
+    gap: var(--ds-space-2);
+    padding: 5px var(--ds-space-3) 5px var(--ds-space-2);
+}
+
+.entryList[data-density='spacious'] .entry {
+    min-height: 72px;
+    padding-block: 12px;
+}
+
+.entry:hover {
+    background: var(--ds-paper-muted);
+}
+
+.entry:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--ds-focus);
+    outline-offset: -3px;
+}
+
+/* Read rows differ by weight and text color only; the selected row is the
+   one gray fill in the list. */
+.readEntry {
+    color: var(--ds-muted);
+}
+
+.activeEntry,
+.activeEntry:hover,
+.activeEntry.readEntry {
+    color: var(--ds-ink);
+    background: var(--ds-sage-surface);
+}
+
+.unreadMarker {
+    display: grid;
+    width: 8px;
+    height: 8px;
+    align-self: start;
+    place-items: center;
+    margin-top: 6px;
+    color: var(--ds-subtle);
+}
+
+.unreadMarker::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ds-accent);
+    content: '';
+}
+
+.unreadMarker[data-read]::before {
+    content: none;
+}
+
+.entryCopy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.entryList[data-density='compact'] .entryCopy {
+    gap: 2px;
+}
+
+.entryList[data-density='spacious'] .entryCopy {
+    gap: 6px;
+}
+
+.entryTitle {
+    overflow-wrap: anywhere;
+}
+
+/* The article heading takes focus when an entry opens on one pane, so
+   screen readers start there. It is not a control, so it draws no ring. */
+.entryTitle[tabindex='-1']:focus {
+    outline: none;
+}
+
+.entryCopy > .entryTitle {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--mantine-font-size-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.readEntry .entryCopy > .entryTitle {
+    font-weight: 400;
+}
+
+.starredIcon {
+    display: inline;
+    margin-left: var(--ds-space-1);
+    color: var(--ds-ink);
+    vertical-align: -2px;
+}
+
+.entryMeta,
+.feedMeta {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+}
+
+.entryMeta {
+    justify-content: space-between;
+    gap: var(--ds-space-2);
+    color: var(--ds-subtle);
+    font-size: var(--mantine-font-size-xs);
+}
+
+.feedMeta {
+    gap: 6px;
+    overflow: hidden;
+}
+
+.feedMeta > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.entryMeta time {
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.entrySkeleton {
+    min-height: 56px;
+    padding: var(--ds-space-3) var(--ds-space-4);
+    border-bottom: 1px solid var(--ds-line);
+}
+
+.entryList[data-density='compact'] .entrySkeleton {
+    min-height: 44px;
+    padding: var(--ds-space-2) var(--ds-space-3);
+}
+
+.entryList[data-density='spacious'] .entrySkeleton {
+    min-height: 72px;
+    padding: var(--ds-space-4);
+}
+
+.emptyEntries {
+    min-height: 18rem;
+    padding: var(--ds-space-6);
+}
+
+.listSentinel {
+    height: 1px;
+}
+
+.listLoadingMore {
+    padding: var(--ds-space-3);
+}
+
+.articleScrollContent {
+    min-height: 100%;
+    padding-top: var(--detail-overlay-space);
+}
+
+.articleTypography {
+    /* Article headings keep reading sizes; the app chrome scale tops out
+       at 20px, which is too flat for long-form text. */
+    --mantine-h2-font-size: 1.25rem;
+    --mantine-h3-font-size: 1.05rem;
+    --mantine-h4-font-size: 1rem;
+    --mantine-h5-font-size: 0.9375rem;
+    --mantine-h6-font-size: 0.875rem;
+    /* Tuned from the article's text settings (ArticleTextControl). */
+    --article-font: var(--ds-font-sans);
+    --article-size: 1rem;
+    --article-leading: 1.7;
+    --article-width: var(--ds-prose-width);
+    width: min(100%, var(--article-width));
+    padding: var(--ds-space-6) var(--ds-space-5) var(--ds-space-7);
+    margin-inline: auto;
+    color: var(--ds-ink);
+}
+
+.articleTypography h1 {
+    margin: 0 0 var(--ds-space-2) !important;
+    color: var(--ds-ink);
+    font-family: var(--ds-font-reading);
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.25;
+    /* Balance splits titles at hyphens inside code names; pretty only
+       avoids a short last line. */
+    text-wrap: pretty;
+}
+
+.articleTypography[data-typeface='serif'] {
+    --article-font: var(--ds-font-reading);
+    --article-leading: 1.6;
+}
+
+.articleTypography[data-size='small'] {
+    --article-size: 0.9375rem;
+}
+
+.articleTypography[data-size='large'] {
+    --article-size: 1.125rem;
+}
+
+.articleTypography[data-width='narrow'] {
+    --article-width: 36rem;
+}
+
+.articleTypography[data-width='wide'] {
+    --article-width: 52rem;
+}
+
+.articleContent {
+    margin-top: var(--ds-space-5);
+    overflow-wrap: anywhere;
+    color: var(--ds-ink);
+    font-family: var(--article-font, var(--ds-font-sans));
+    font-size: var(--article-size, 1rem);
+    line-height: var(--article-leading, 1.7);
+}
+
+.articleContent :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--article-font, var(--ds-font-sans));
+    font-weight: 600;
+}
+
+.textSettings {
+    padding: var(--ds-space-3);
+}
+
+/* Laying out a long article in one frame delays the first paint on open.
+   Blocks outside the viewport skip layout and paint; `auto` in the intrinsic
+   size remembers the measured height so the scrollbar settles after the first
+   visit of each block. */
+.articleContent > * {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 115px;
+}
+
+.articleContent :global(img),
+.articleContent :global(video),
+.articleContent :global(canvas),
+.articleContent :global(svg),
+.articleContent :global(iframe) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--ds-radius-sm);
+}
+
+.articleContent :global(video),
+.articleContent :global(iframe) {
+    width: 100%;
+}
+
+.articleContent :global(iframe) {
+    min-height: 20rem;
+    border: 0;
+}
+
+.articleContent :global(a) {
+    color: inherit;
+    text-decoration-color: var(--ds-line-strong);
+    text-decoration-thickness: 1px;
+}
+
+.articleContent :global(a:hover) {
+    text-decoration-color: currentColor;
+}
+
+.articleContent :global(pre),
+.articleContent :global(code) {
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-panel-text);
+    background: var(--ds-panel);
+}
+
+.articleContent :global(code) {
+    padding: 2px 5px;
+    font-family: var(--ds-font-mono);
+    font-size: 0.875em;
+}
+
+.articleContent :global(pre) {
+    max-width: 100%;
+    padding: var(--ds-space-4);
+    overflow-x: auto;
+    border: 1px solid var(--ds-line);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.articleContent :global(pre code) {
+    padding: 0;
+    background: transparent;
+}
+
+/* Some feeds (Expressive Code, for one) wrap code blocks in <figure>.
+   Drop the browser's side margins so the block lines up with the text. */
+.articleContent :global(figure) {
+    margin-inline: 0;
+}
+
+.articleContent :global(blockquote) {
+    padding: var(--ds-space-3) var(--ds-space-4);
+    margin: var(--ds-space-5) 0;
+    border-left: 3px solid var(--ds-line-strong);
+    border-radius: 0 var(--ds-radius-sm) var(--ds-radius-sm) 0;
+    color: var(--ds-muted);
+    background: var(--ds-paper-muted);
+}
+
+.articleContent :global(blockquote > :first-child) {
+    margin-top: 0;
+}
+
+.articleContent :global(blockquote > :last-child) {
+    margin-bottom: 0;
+}
+
+.articleContent :global(table) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.articleContent :global(th),
+.articleContent :global(td) {
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border: 1px solid var(--ds-line);
+}
+
+.articleContent :global(th) {
+    background: var(--ds-paper-strong);
+    font-family: var(--ds-font-sans);
+    font-size: var(--mantine-font-size-sm);
+    font-weight: 600;
+    text-align: left;
+}
+
+.articleContent :global(tr:nth-child(even) td) {
+    background: var(--ds-paper-muted);
+}
+
+.articleContent :global(hr) {
+    margin: var(--ds-space-5) 0;
+    border: 0;
+    border-top: 1px solid var(--ds-line);
+}
+
+.summaryReturn {
+    margin-left: auto;
+}
+
+[data-mantine-color-scheme='dark'] .articleContent :global(img) {
+    filter: brightness(0.92) contrast(1.02);
+}
+
+.favicon {
+    display: grid;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border-radius: 3px;
+    font-weight: 650;
+    line-height: 1;
+    place-items: center;
+    user-select: none;
+}
+
+.favicon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.favicon[data-fallback] {
+    color: var(--ds-muted);
+    background: var(--ds-paper-strong);
+}
+
+/* Dark icons vanish on the dark surfaces, so they sit on a light tile. */
+[data-mantine-color-scheme='dark'] .favicon[data-dark] {
+    padding: 1px;
+    background: #f2ebe1;
+}
+
+.mobileOnly {
+    display: none;
+}
+
+/* The split handle is 9px wide with the 1px divider centered in it, so each
+   pane ends 4px short of the line and the glass bars show a paper notch next
+   to the divider. Stretch the panes under the handle so their chrome meets
+   the line, and float the handle above them to keep its full grab area. */
+@media (min-width: 68.75em) {
+    .listPaneContainer {
+        margin-right: -4px;
+    }
+
+    .detailPaneContainer {
+        margin-left: -4px;
+    }
+
+    .readerGrid :global(button[aria-label='Resize']) {
+        position: relative;
+        z-index: 11;
+    }
+}
+
+@media (max-width: 68.74em) and (min-width: 43.75em) {
+    .readerGrid {
+        display: block;
+        width: 100%;
+    }
+
+    .listPaneContainer,
+    .detailPaneContainer {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        flex-basis: 100% !important;
+    }
+
+    .readerGrid[data-detail='true'] .listPaneContainer,
+    .readerGrid:not([data-detail]) .detailPaneContainer,
+    .readerGrid :global(button[aria-label='Resize']) {
+        display: none;
+    }
+
+    .mobileOnly {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 43.74em) {
+    .main {
+        width: 100%;
+        background: var(--ds-paper);
+    }
+
+    .readerGrid {
+        display: block;
+        width: 100%;
+        padding: 0;
+    }
+
+    .listPaneContainer,
+    .detailPaneContainer {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        flex-basis: 100% !important;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .readerGrid[data-detail='true'] .listPaneContainer,
+    .readerGrid:not([data-detail]) .detailPaneContainer,
+    .readerGrid :global(button[aria-label='Resize']) {
+        display: none;
+    }
+
+    .mobileOnly {
+        display: inline-flex;
+    }
+
+    /* A phone shows one pane at a time, so the default rows can be tighter
+       than beside an open article. */
+    .entryList[data-density='comfortable'] .entry {
+        min-height: 56px;
+        padding-block: 8px 9px;
+    }
+
+    .entryList[data-density='comfortable'] .entryCopy {
+        gap: 3px;
+    }
+
+    .articleTypography {
+        padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-7);
+    }
+
+    .articleTypography h1 {
+        font-size: 1.375rem;
+    }
+}
+
+@container detail-pane (max-width: 34rem) {
+    .sourceIdentity :global(.mantine-Button-root) {
+        min-height: 36px;
+        flex-shrink: 0;
+    }
+
+    .accessActions :global(.mantine-ActionIcon-root),
+    .entryActions :global(.mantine-ActionIcon-root) {
+        --ai-size: 40px !important;
+    }
+}
+
+/* A phone-width toolbar has room for Back and the eight actions only, so
+   it drops the feed name and icon rather than clip them. */
+@container detail-pane (max-width: 26rem) {
+    .sourceFavicon,
+    .sourceName {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Same selector as the animation gate so this override wins on source
+       order at equal specificity. */
+    .newEntriesChip {
+        animation: none;
+    }
+
+    .entry {
+        transition: none;
+    }
+
+    [data-mantine-color-scheme='dark'] .articleContent :global(img) {
+        transition: none;
+    }
+}

@@ -1,0 +1,321 @@
+/* Shared Mantine component styles. The rules come from DESIGN.md: flat
+   controls with a 1px line, one 4px radius, weights 400 and 600, and a
+   shadow only on floating layers. Hover changes color, never position. */
+
+.buttonRoot {
+    gap: var(--ds-space-2);
+    border: 1px solid var(--ds-line-strong);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+    font-weight: 600;
+    transition:
+        color var(--ds-motion-fast) var(--ds-motion-easing),
+        border-color var(--ds-motion-fast) var(--ds-motion-easing),
+        background-color var(--ds-motion-fast) var(--ds-motion-easing);
+}
+
+.buttonRoot :global(.mantine-Button-inner) {
+    gap: var(--ds-space-2);
+}
+
+.buttonRoot:hover:not(:disabled, [data-disabled]) {
+    color: var(--ds-ink);
+    background: var(--ds-paper-muted);
+}
+
+.buttonRoot[data-variant='filled'] {
+    border-color: var(--button-bg);
+    color: var(--button-color);
+    background: var(--button-bg);
+}
+
+.buttonRoot[data-variant='filled']:hover:not(:disabled, [data-disabled]) {
+    color: var(--button-color);
+    background: var(--button-hover);
+}
+
+/* Mantine picks filled text color from the light-mode shade only. Dark mode
+   fills with light shades (primaryShade.dark is 3), so the text is paper. */
+:global([data-mantine-color-scheme='dark'])
+    .buttonRoot[data-variant='filled']:not(:disabled, [data-disabled]) {
+    color: var(--ds-paper);
+}
+
+/* Subtle and light buttons are quiet: no border, a tint only on hover. */
+.buttonRoot[data-variant='subtle'],
+.buttonRoot[data-variant='light'] {
+    border-color: transparent;
+    color: var(--button-color);
+    background: transparent;
+}
+
+.buttonRoot[data-variant='subtle']:hover:not(:disabled, [data-disabled]),
+.buttonRoot[data-variant='light']:hover:not(:disabled, [data-disabled]) {
+    color: var(--button-color);
+    background: var(--ds-paper-strong);
+}
+
+.buttonRoot:disabled,
+.buttonRoot[data-disabled] {
+    border-color: var(--ds-line);
+    color: var(--ds-subtle);
+    background: var(--ds-paper-muted);
+    opacity: 0.72;
+}
+
+.buttonRoot:focus-visible,
+.actionIconRoot:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
+}
+
+.buttonLabel {
+    line-height: 1;
+}
+
+.buttonSection[data-position='left'] {
+    margin-inline-end: 0;
+}
+
+.buttonSection[data-position='right'] {
+    margin-inline-start: 0;
+}
+
+.buttonSection svg {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+.actionIconRoot {
+    border: 1px solid transparent;
+    color: var(--ds-muted);
+    background: transparent;
+    transition:
+        color var(--ds-motion-fast) var(--ds-motion-easing),
+        background-color var(--ds-motion-fast) var(--ds-motion-easing);
+}
+
+.actionIconRoot:hover:not(:disabled, [data-disabled]) {
+    color: var(--ds-ink);
+    background: var(--ds-paper-strong);
+}
+
+.actionIconRoot[data-variant='filled'] {
+    border-color: var(--ai-bg);
+    color: var(--ai-color);
+    background: var(--ai-bg);
+}
+
+.actionIconRoot[data-variant='default'] {
+    border-color: var(--ds-line-strong);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+}
+
+.segmentedRoot {
+    border: 1px solid var(--ds-line);
+    color: var(--ds-ink);
+    background: var(--ds-paper-muted);
+}
+
+.segmentedIndicator {
+    border: 1px solid var(--ds-line-strong);
+    background: var(--ds-paper);
+    box-shadow: none;
+}
+
+.segmentedLabel {
+    display: grid;
+    place-items: center;
+    color: var(--ds-muted);
+    font-weight: 400;
+    transition: color var(--ds-motion-fast) var(--ds-motion-easing);
+}
+
+.segmentedLabel[data-active] {
+    color: var(--ds-ink);
+    font-weight: 600;
+}
+
+.paperRoot {
+    border-color: var(--ds-line);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+    box-shadow: none;
+}
+
+.alertRoot {
+    border: 1px solid color-mix(in srgb, var(--alert-color) 35%, var(--ds-line));
+    color: var(--ds-ink);
+    background: color-mix(in srgb, var(--alert-color) 6%, var(--ds-paper));
+    box-shadow: none;
+}
+
+.alertTitle {
+    color: var(--ds-ink);
+    font-size: var(--mantine-font-size-sm);
+    font-weight: 600;
+}
+
+.alertMessage {
+    color: var(--ds-muted);
+    font-size: var(--mantine-font-size-sm);
+    line-height: 1.5;
+}
+
+/* Badges are text with a hairline, not filled pills. */
+.badgeRoot {
+    height: 22px;
+    padding-inline: 6px;
+    border: 1px solid color-mix(in srgb, var(--badge-color) 40%, var(--ds-line));
+    color: var(--badge-color);
+    background: transparent;
+}
+
+.badgeLabel {
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+    text-transform: none;
+}
+
+.inputLabel {
+    margin-bottom: 6px;
+    color: var(--ds-ink);
+    font-size: var(--mantine-font-size-sm);
+    font-weight: 600;
+}
+
+.inputDescription {
+    margin-top: -2px;
+    margin-bottom: 6px;
+    color: var(--ds-subtle);
+    font-size: var(--mantine-font-size-xs);
+}
+
+.input {
+    border: 1px solid var(--ds-line-strong);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+}
+
+.input:hover:not(:disabled) {
+    border-color: var(--ds-subtle);
+}
+
+.input:focus,
+.input:focus-within {
+    border-color: var(--ds-focus);
+    outline: 1px solid var(--ds-focus);
+    outline-offset: 0;
+}
+
+.input:disabled {
+    color: var(--ds-subtle);
+    background: var(--ds-paper-muted);
+    opacity: 0.78;
+}
+
+.inputError {
+    color: var(--ds-rust);
+}
+
+.dropdown,
+.overlayContent {
+    border: 0;
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+    box-shadow: var(--ds-shadow-float);
+}
+
+.option,
+.menuItem {
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-ink);
+    font-size: var(--mantine-font-size-sm);
+}
+
+.option:hover,
+.option[data-combobox-selected],
+.menuItem:hover,
+.menuItem[data-hovered] {
+    color: var(--ds-ink);
+    background: var(--ds-paper-strong);
+}
+
+.menuItem[data-color='red'] {
+    color: var(--ds-rust);
+}
+
+.menuItem[data-color='red']:hover,
+.menuItem[data-color='red'][data-hovered] {
+    background: var(--ds-rust-surface);
+}
+
+.divider {
+    border-color: var(--ds-line);
+}
+
+.overlayHeader,
+.overlayBody {
+    color: var(--ds-ink);
+    background: transparent;
+}
+
+.overlayTitle {
+    color: var(--ds-ink);
+    font-size: var(--mantine-font-size-md);
+    font-weight: 600;
+}
+
+.navLinkRoot {
+    min-height: 36px;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-muted);
+    transition:
+        color var(--ds-motion-fast) var(--ds-motion-easing),
+        background-color var(--ds-motion-fast) var(--ds-motion-easing);
+}
+
+.navLinkRoot:hover {
+    color: var(--ds-ink);
+    background: var(--ds-paper-strong);
+}
+
+.navLinkRoot[data-active],
+.navLinkRoot[data-active]:hover {
+    color: var(--ds-sage);
+    background: var(--ds-sage-surface);
+}
+
+.navLinkRoot:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: -2px;
+}
+
+.navLinkLabel {
+    font-weight: 400;
+}
+
+.navLinkRoot[data-active] .navLinkLabel {
+    font-weight: 600;
+}
+
+.navLinkDescription {
+    color: var(--ds-subtle);
+    font-size: var(--mantine-font-size-xs);
+}
+
+.navLinkSection {
+    color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .buttonRoot,
+    .actionIconRoot,
+    .segmentedLabel,
+    .navLinkRoot {
+        transition: none;
+    }
+}

@@ -1,0 +1,192 @@
+:root {
+    color-scheme: light;
+    --app-bg-primary: var(--ds-paper);
+    --app-bg-secondary: var(--ds-paper-muted);
+    --app-bg-tertiary: var(--ds-paper-strong);
+    --app-text-primary: var(--ds-ink);
+    --app-text-secondary: var(--ds-muted);
+    --app-text-dimmed: var(--ds-subtle);
+    --app-border: var(--ds-line);
+    --app-border-subtle: color-mix(in srgb, var(--ds-line) 68%, transparent);
+    --app-hover: color-mix(in srgb, var(--ds-paper-strong) 58%, transparent);
+    --app-active: var(--ds-sage-surface);
+    --app-link: var(--ds-sky);
+    --app-code-bg: var(--ds-paper-muted);
+}
+
+[data-mantine-color-scheme='dark'] {
+    color-scheme: dark;
+}
+
+html,
+body,
+#root {
+    min-width: 20rem;
+    min-height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body {
+    color: var(--ds-ink);
+    background: var(--ds-canvas);
+    overscroll-behavior: none;
+}
+
+::selection {
+    color: var(--ds-ink);
+    background: color-mix(in srgb, var(--ds-sage) 28%, transparent);
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 3px;
+}
+
+pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+a {
+    text-underline-offset: 0.16em;
+}
+
+.mantine-AppShell-root {
+    --app-shell-border-color: var(--ds-line);
+    color: var(--ds-ink);
+    background: transparent;
+}
+
+.mantine-AppShell-main {
+    background: transparent;
+}
+
+.mantine-AppShell-navbar {
+    border-color: var(--ds-glass-line);
+    color: var(--ds-ink);
+    background: transparent;
+}
+
+.mantine-Divider-root {
+    border-color: var(--ds-line);
+}
+
+.mantine-Fieldset-root {
+    border: 1px solid var(--ds-line);
+    border-radius: var(--ds-radius-md);
+    background: transparent;
+}
+
+/* Tables are hairline lists on the page, so the scroll container adds no
+   frame of its own. */
+.mantine-Table-scrollContainer {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Tables are rows and hairlines on the page: no stripes, no header band. */
+.mantine-Table-table {
+    color: var(--ds-ink);
+    background: transparent;
+}
+
+.mantine-Table-th {
+    border-color: var(--ds-line-strong);
+    color: var(--ds-subtle);
+    background: transparent;
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+}
+
+.mantine-Table-td {
+    border-color: var(--ds-line);
+}
+
+.mantine-Table-tr[data-striped='odd'],
+.mantine-Table-tr:nth-of-type(even) {
+    background: transparent;
+}
+
+.mantine-Table-tr[data-hover]:hover {
+    background: var(--ds-paper-muted);
+}
+
+.mantine-Card-root {
+    border-color: var(--ds-work-line);
+    color: var(--ds-ink);
+    background: var(--ds-surface-work);
+    box-shadow: var(--ds-shadow-work);
+}
+
+.mantine-Notification-root {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid var(--ds-line);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+    box-shadow: var(--ds-shadow-float);
+}
+
+
+.mantine-Notification-title {
+    color: var(--ds-ink);
+}
+
+.mantine-Notification-description {
+    color: var(--ds-muted);
+}
+
+.mantine-Tooltip-tooltip {
+    border: 1px solid color-mix(in srgb, var(--ds-panel-text) 18%, transparent);
+    color: var(--ds-panel-text);
+    background: var(--ds-panel);
+    box-shadow: var(--ds-shadow-md);
+}
+
+.mantine-Pagination-control {
+    border-color: var(--ds-line-strong);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+}
+
+.mantine-Pagination-control[data-active] {
+    border-color: var(--ds-sage);
+    color: var(--ds-paper);
+    background: var(--ds-sage);
+}
+
+[data-mantine-color-scheme='dark'] .mantine-Pagination-control[data-active] {
+    color: var(--ds-canvas);
+}
+
+.mantine-Code-root {
+    border: 1px solid var(--ds-line);
+    color: var(--ds-muted);
+    background: var(--ds-paper-muted);
+    font-family: var(--ds-font-mono);
+}
+
+.mantine-Skeleton-root::before {
+    background: var(--ds-paper-muted);
+}
+
+.mantine-Skeleton-root::after {
+    background: color-mix(
+        in srgb,
+        var(--ds-paper-strong) 88%,
+        var(--ds-sage-surface)
+    ) !important;
+}
+
+* {
+    scrollbar-color: var(--ds-line-strong) transparent;
+    scrollbar-width: thin;
+}
+
+@media (max-width: 43.74em) {
+    .mantine-AppShell-main {
+        padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    }
+}

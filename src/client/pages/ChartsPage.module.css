@@ -1,0 +1,202 @@
+/* Scope and range sit together on the title row. */
+.headerControls {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ds-space-2);
+}
+
+/* Under the title: custom dates and the window the charts cover. */
+.toolbar {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-2) var(--ds-space-3);
+    margin-top: calc(-1 * var(--ds-space-2));
+}
+
+.scopeSelect {
+    width: 16rem;
+    max-width: 100%;
+}
+
+/* Match the range control's height so the two read as one toolbar. */
+.scopeSelect :global(.mantine-Select-input) {
+    height: 38px;
+    min-height: 38px;
+}
+
+.dateForm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-2);
+    color: var(--ds-subtle);
+}
+
+.window {
+    margin-left: auto;
+    color: var(--ds-subtle);
+    font-size: var(--mantine-font-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.reportGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ds-space-5) var(--ds-space-6);
+}
+
+.seriesKey {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-1) var(--ds-space-3);
+    padding: 0;
+    margin: 0;
+    color: var(--ds-muted);
+    font-size: var(--mantine-font-size-xs);
+    list-style: none;
+}
+
+.seriesKey > li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+div.seriesKey {
+    gap: 3px;
+}
+
+div.seriesKey > :first-child {
+    margin-right: var(--ds-space-1);
+}
+
+div.seriesKey > :last-child {
+    margin-left: var(--ds-space-1);
+}
+
+.swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    flex: 0 0 auto;
+    border-radius: 2px;
+}
+
+.chartBody {
+    --chart-tooltip-y: 8px;
+    --chart-text-color: var(--ds-subtle);
+    --heatmap-empty-rect-bg: var(--ds-paper-strong);
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.chartBody :global(.recharts-tooltip-wrapper) {
+    top: var(--chart-tooltip-y) !important;
+    transition: none !important;
+}
+
+.chartBody :global(.mantine-ChartTooltip-tooltip) {
+    border: 1px solid var(--ds-line);
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+    box-shadow: var(--ds-shadow-float);
+}
+
+.chartBody :global(.mantine-Heatmap-root) {
+    display: block;
+    color: var(--ds-subtle);
+}
+
+.note {
+    margin-top: var(--ds-space-3);
+    color: var(--ds-subtle);
+    font-size: var(--mantine-font-size-xs);
+    line-height: 1.5;
+}
+
+/* A quiet text disclosure, not a box. */
+.dataDisclosure > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-muted);
+    cursor: pointer;
+    font-size: var(--mantine-font-size-sm);
+    list-style: none;
+    transition: color var(--ds-motion-fast) var(--ds-motion-easing);
+}
+
+.dataDisclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.dataDisclosure > summary:hover {
+    color: var(--ds-ink);
+}
+
+.dataDisclosure > summary:focus-visible {
+    border-radius: var(--ds-radius-sm);
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
+}
+
+.disclosureIcon {
+    transition: transform var(--ds-motion-fast) var(--ds-motion-easing);
+}
+
+.dataDisclosure[open] .disclosureIcon {
+    transform: rotate(90deg);
+}
+
+.dataDisclosure[open] > summary {
+    margin-bottom: var(--ds-space-3);
+}
+
+.dataTable td {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 68.74em) {
+    .reportGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 43.74em) {
+    .toolbar {
+        margin-top: 0;
+    }
+
+    .headerControls {
+        justify-content: flex-start;
+    }
+
+    .scopeSelect {
+        width: 100%;
+    }
+
+    .window {
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dataDisclosure > summary,
+    .disclosureIcon {
+        transition: none;
+    }
+}
+
+.rangeGroup {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}

@@ -1,0 +1,300 @@
+.workspaceNavbar {
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    border: 0;
+    border-right: 1px solid var(--ds-line);
+    border-radius: 0;
+    color: var(--ds-ink);
+    background: var(--ds-canvas);
+}
+
+.desktopRail {
+    display: none;
+}
+
+.contextPane {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    background: transparent;
+}
+
+.mobileHeader {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: auto;
+    height: 52px;
+    overflow: hidden;
+    border: 0;
+    border-bottom: 1px solid var(--ds-line);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+}
+
+.mobileHeaderInner {
+    position: relative;
+    z-index: 1;
+    padding-inline: var(--ds-space-3);
+}
+
+.mobileBrand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    color: var(--ds-ink);
+    text-decoration: none;
+}
+
+.mobileBrand:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 3px;
+    border-radius: var(--ds-radius-sm);
+}
+
+.mobileUtilities :global(.mantine-ActionIcon-root) {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.user {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--ds-line-strong);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+}
+
+.user:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
+}
+
+.mobileNavigation {
+    position: fixed;
+    z-index: 300;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 56px;
+    padding: 0 0 env(safe-area-inset-bottom);
+    border-top: 1px solid var(--ds-line);
+    color: var(--ds-ink);
+    background: var(--ds-paper);
+}
+
+.mobileNavigationLink {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-width: 0;
+    min-height: 49px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--ds-muted);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    transition: color var(--ds-motion-fast) var(--ds-motion-easing);
+}
+
+.mobileNavigationLink[data-active] {
+    color: var(--ds-ink);
+    font-weight: 600;
+}
+
+.mobileNavigationLink:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: -2px;
+}
+
+@media (max-width: 43.74em) {
+    .workspaceNavbar {
+        top: 52px;
+        bottom: 56px;
+        left: 0;
+        width: var(--app-shell-navbar-width);
+        height: auto;
+        overflow: hidden;
+        border-right: 1px solid var(--ds-line);
+        background: var(--ds-canvas);
+        /* No shadow: the closed drawer sits just off screen, and any shadow
+           would show along the left edge. */
+    }
+}
+
+@media (min-width: 43.75em) {
+    .mobileHeader,
+    .mobileNavigation {
+        display: none;
+    }
+
+    .workspaceNavbar {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: var(--app-shell-navbar-width);
+        height: auto;
+    }
+
+    .desktopRail {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        width: 56px;
+        min-width: 56px;
+        min-height: 0;
+        flex-direction: column;
+        align-items: center;
+        padding: var(--ds-space-3) 6px;
+        border-right: 1px solid var(--ds-line);
+        color: var(--ds-ink);
+    }
+
+    .railBrand {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid transparent;
+        border-radius: var(--ds-radius-md);
+        color: var(--ds-ink);
+        text-decoration: none;
+        transition:
+            transform var(--ds-motion-fast) var(--ds-motion-easing),
+            border-color var(--ds-motion-fast) var(--ds-motion-easing),
+            background-color var(--ds-motion-fast) var(--ds-motion-easing),
+            box-shadow var(--ds-motion-fast) var(--ds-motion-easing);
+    }
+
+    .railBrand:hover {
+        background: var(--ds-paper-strong);
+    }
+
+    .railBrand:focus-visible,
+    .railLink:focus-visible {
+        outline: 2px solid var(--ds-sage);
+        outline-offset: 2px;
+    }
+
+    .railNavigation {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--ds-space-1);
+        padding-top: var(--ds-space-5);
+    }
+
+    .railLink {
+        position: relative;
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border: 0;
+        border-radius: var(--ds-radius-sm);
+        color: var(--ds-muted);
+        text-decoration: none;
+        transition:
+            transform var(--ds-motion-fast) var(--ds-motion-easing),
+            color var(--ds-motion-fast) var(--ds-motion-easing),
+            border-color var(--ds-motion-fast) var(--ds-motion-easing),
+            background-color var(--ds-motion-fast) var(--ds-motion-easing),
+            box-shadow var(--ds-motion-fast) var(--ds-motion-easing);
+    }
+
+    .railLink:hover {
+        color: var(--ds-ink);
+        background: var(--ds-paper-strong);
+    }
+
+    .railLink[data-active] {
+        color: var(--ds-sage);
+        background: var(--ds-sage-surface);
+    }
+
+
+    .railUtilities {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--ds-space-1);
+        padding-top: var(--ds-space-2);
+        margin-top: auto;
+    }
+
+    .railUtilities::before {
+        width: 28px;
+        height: 1px;
+        margin-bottom: var(--ds-space-1);
+        background: var(--ds-line);
+        content: '';
+    }
+
+    .railUtilities :global(.mantine-ActionIcon-root) {
+        border-color: transparent;
+        color: var(--ds-muted);
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .railUtilities :global(.mantine-ActionIcon-root):hover {
+        border-color: transparent;
+        color: var(--ds-ink);
+        background: var(--ds-paper-strong);
+        box-shadow: none;
+    }
+
+    .railUtilities .user {
+        margin-top: var(--ds-space-2);
+    }
+
+    .workspaceNavbar:not(:has(.contextPane)) .desktopRail {
+        border-right: 0;
+    }
+
+    .contextPane {
+        border-right: 0;
+    }
+}
+
+@media (max-width: 23.5em) {
+    .mobileBrand span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobileNavigationLink,
+    .railBrand,
+    .railLink,
+    .railUtilities :global(.mantine-ActionIcon-root) {
+        transition: none;
+    }
+
+    .mobileNavigationLink:active,
+    .railBrand:active,
+    .railLink:active,
+    .railUtilities :global(.mantine-ActionIcon-root):active {
+        transform: none;
+    }
+}
